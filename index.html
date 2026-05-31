@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track&Field × Blip — Ecossistema de RH no WhatsApp com Iara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blip-primary: #1CC8EE;
+  --blip-dark: #0D2137;
+  --blip-mid: #1A3B5C;
+  --tf-black: #0A0A0A;
+  --tf-dark: #111111;
+  --tf-gray: #1C1C1C;
+  --tf-accent: #E8F0F7;
+  --wa-green: #25D366;
+  --wa-dark: #075E54;
+  --wa-bg: #ECE5DD;
+  --wa-bubble-out: #DCF8C6;
+  --wa-bubble-in: #FFFFFF;
+  --wa-header: #128C7E;
+  --accent: #1CC8EE;
+  --text-light: #F0F4F8;
+  --text-muted: #8CA0B4;
+  --surface: #0D1B2A;
+  --card: #0F2236;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--tf-black);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0A0A0A 0%, #0D1B2A 50%, #0A0A0A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28,200,238,0.12) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  bottom: -150px; left: -150px;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(28,200,238,0.12);
+  border: 1px solid rgba(28,200,238,0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blip-primary);
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+.hero-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blip-primary);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--blip-primary) 60%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--blip-primary);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.logos-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.logo-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.logo-tf { color: #ffffff; }
+.logo-blip { color: var(--blip-primary); }
+.logo-x { color: var(--text-muted); font-size: 1.3rem; }
+
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.scroll-hint svg { opacity: 0.5; }
+
+/* ─── NAV ─── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(28,200,238,0.1);
+  padding: 0 2rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: max-content;
+  padding: 0;
+}
+.nav-tab {
+  padding: 1rem 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+  display: block;
+}
+.nav-tab:hover { color: var(--blip-primary); }
+.nav-tab.active { color: var(--blip-primary); border-bottom-color: var(--blip-primary); }
+
+/* ─── SECTIONS ─── */
+.mockup-section {
+  padding: 6rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blip-primary);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 550px;
+  margin-bottom: 3rem;
+}
+.layout-split {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 4rem;
+  align-items: start;
+}
+.layout-split.reverse {
+  grid-template-columns: 340px 1fr;
+}
+.layout-split.reverse .phone-col { order: -1; }
+.content-col { position: relative; z-index: 2; }
+.phone-col { position: relative; z-index: 1; }
+@media(max-width:900px){
+  .layout-split, .layout-split.reverse { grid-template-columns: 1fr; }
+  .layout-split.reverse .phone-col { order: 0; }
+  .phone-col { display: flex; justify-content: center; }
+}
+
+/* ─── INSIGHT CARDS ─── */
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media(max-width:600px){ .insight-cards { grid-template-columns: 1fr; } }
+.insight-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+.insight-card:hover { border-color: rgba(28,200,238,0.3); }
+.insight-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.insight-title { font-size: 0.85rem; font-weight: 700; color: var(--text-light); margin-bottom: 0.4rem; }
+.insight-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.tag-blue { color: var(--blip-primary); border-color: rgba(28,200,238,0.3); background: rgba(28,200,238,0.08); }
+.tag-white { color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+.tag-green { color: #4CAF50; border-color: rgba(76,175,80,0.3); background: rgba(76,175,80,0.08); }
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(28,200,238,0.2), transparent);
+  margin: 0 2rem;
+}
+
+/* ─── PHONE FRAME ─── */
+.phone-wrap { position: relative; width: 320px; }
+.phone-frame {
+  width: 320px;
+  height: 640px;
+  background: #111;
+  border-radius: 44px;
+  border: 8px solid #222;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 1px #333, 0 30px 80px rgba(0,0,0,0.6);
+}
+.phone-notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 28px;
+  background: #111;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.notch-cam { width: 10px; height: 10px; border-radius: 50%; background: #1a1a1a; border: 1px solid #333; }
+.notch-speaker { width: 50px; height: 4px; border-radius: 3px; background: #1a1a1a; border: 1px solid #333; }
+
+/* ─── WHATSAPP UI ─── */
+.wa-screen {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--wa-bg);
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+}
+.wa-header {
+  background: var(--wa-header);
+  padding: 32px 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 70px;
+}
+.wa-back { color: rgba(255,255,255,0.8); font-size: 1.1rem; cursor: pointer; }
+.wa-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #1CC8EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.wa-contact-info { flex: 1; min-width: 0; }
+.wa-contact-name { font-size: 0.88rem; font-weight: 600; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-contact-status { font-size: 0.7rem; color: rgba(255,255,255,0.65); }
+.wa-header-actions { display: flex; gap: 14px; color: rgba(255,255,255,0.8); font-size: 1rem; cursor: pointer; }
+
+.wa-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  scroll-behavior: smooth;
+  min-height: 0;
+}
+.wa-body::-webkit-scrollbar { width: 3px; }
+.wa-body::-webkit-scrollbar-track { background: transparent; }
+.wa-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
+
+.wa-date-chip {
+  align-self: center;
+  background: rgba(225,245,254,0.9);
+  color: #546E7A;
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin: 6px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.msg {
+  max-width: 82%;
+  padding: 7px 10px 6px;
+  border-radius: 8px;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #111;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+}
+.msg-in { background: var(--wa-bubble-in); align-self: flex-start; border-top-left-radius: 0; }
+.msg-out { background: var(--wa-bubble-out); align-self: flex-end; border-top-right-radius: 0; }
+.msg-time { font-size: 0.6rem; color: rgba(0,0,0,0.4); text-align: right; margin-top: 3px; white-space: nowrap; }
+.msg-out .msg-time::after { content: ' ✓✓'; color: #4FC3F7; font-size: 0.6rem; }
+
+/* Buttons */
+.wa-btn-row { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; width: 100%; }
+.wa-btn {
+  background: white;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1B7BC4;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+  width: 100%;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.wa-btn:hover { background: #f0f0f0; }
+.wa-btn.selected { background: #e8f4ff; border-color: #1B7BC4; font-weight: 600; }
+.wa-btn.disabled { pointer-events: none; color: #aaa; }
+
+/* WhatsApp-faithful msg block */
+.wa-msg-block {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  margin-bottom: 2px;
+}
+.wa-msg-block.wa-msg-with-btns { max-width: 88%; }
+.wa-msg-block .msg-in { border-radius: 0 8px 8px 8px; align-self: stretch; max-width: 100%; }
+.msg-nobr-btns { border-radius: 0 8px 0 0 !important; }
+.wa-btns-outside {
+  background: white;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+}
+.wa-btns-grid-3 { display: grid; grid-template-columns: 1fr; }
+.wa-btns-grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+.wa-btns-grid-2 .wa-btn-real:first-child { border-right: 1px solid #E5E5E5; }
+.wa-btns-grid-1 { display: grid; grid-template-columns: 1fr; }
+.wa-btn-real {
+  background: white;
+  border: none;
+  border-top: 1px solid #E5E5E5;
+  padding: 9px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #00A884;
+  cursor: pointer;
+  text-align: center;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.3;
+  transition: background 0.12s;
+  width: 100%;
+}
+.wa-btn-real:hover { background: #F5F5F5; }
+.wa-btn-real.selected { color: #00A884; font-weight: 700; background: #F0FBF8; }
+.wa-btn-real.disabled { pointer-events: none; color: #B0BEC5; }
+.wa-msg-block .msg { width: 100%; max-width: 100%; box-sizing: border-box; }
+.wa-msg-block .msg-out { align-self: flex-end; border-radius: 8px 0 8px 8px; max-width: 100%; }
+.wa-msg-block:has(.msg-out) { align-self: flex-end; margin-left: auto; }
+.wa-msg-block-out { align-self: flex-end; margin-left: auto; }
+
+/* Quick reply chips */
+.wa-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; align-self: flex-start; max-width: 100%; }
+.wa-chip {
+  background: white;
+  border: 1.5px solid #25D366;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #20a050;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+}
+.wa-chip:hover { background: #e8f5e9; }
+.wa-chip.selected { background: var(--wa-green); color: white; }
+.wa-chip.disabled { pointer-events: none; opacity: 0.5; }
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 0 8px 8px 8px;
+  align-self: flex-start;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #90A4AE;
+  animation: typingAnim 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingAnim { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-4px)} }
+
+/* Input bar */
+.wa-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+.wa-input {
+  flex: 1;
+  background: white;
+  border: none;
+  border-radius: 22px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  outline: none;
+  color: #111;
+}
+.wa-send {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 0.1s, background 0.15s;
+}
+.wa-send:hover { background: #1ebe5d; transform: scale(1.08); }
+.wa-send:active { transform: scale(0.93); }
+
+/* msg step */
+.msg-step { display: none; }
+.msg-step.visible { display: flex; flex-direction: column; gap: 3px; }
+
+/* ─── FLOW CARD ─── */
+.flow-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.flow-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blip-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+.flow-step-list { display: flex; flex-direction: column; gap: 0; }
+.flow-step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  position: relative;
+}
+.flow-step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 32px;
+  width: 1px;
+  height: calc(100% - 8px);
+  background: rgba(28,200,238,0.2);
+}
+.fsi-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(28,200,238,0.15);
+  border: 1px solid rgba(28,200,238,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--blip-primary);
+  flex-shrink: 0;
+}
+.fsi-text { font-size: 0.8rem; color: var(--text-muted); padding-top: 6px; line-height: 1.5; }
+.fsi-text strong { color: var(--text-light); }
+
+/* ─── STEP CONTROLS ─── */
+.controls-below { display: flex; justify-content: center; padding: 1.5rem 2rem 0; }
+.step-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.step-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(28,200,238,0.3);
+  background: transparent;
+  color: var(--blip-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Sora', sans-serif;
+}
+.step-btn:hover { background: rgba(28,200,238,0.1); }
+.step-btn.active { background: rgba(28,200,238,0.15); border-color: var(--blip-primary); }
+.reset-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  transition: all 0.2s;
+}
+.reset-btn:hover { border-color: rgba(255,255,255,0.3); color: white; }
+
+/* ─── CONTEXT SECTION ─── */
+.context-section {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, var(--tf-black) 0%, var(--surface) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.pain-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.pain-card:hover { border-color: rgba(28,200,238,0.25); transform: translateY(-2px); }
+.pain-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(239,68,68,0.15);
+  color: #EF4444;
+  margin-bottom: 0.6rem;
+}
+.pain-title { font-size: 0.88rem; font-weight: 700; color: var(--text-light); margin-bottom: 0.4rem; }
+.pain-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.metric-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.metric-card:hover { border-color: rgba(28,200,238,0.3); transform: translateY(-2px); }
+.metric-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.metric-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blip-primary);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.metric-label { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ─── OVERVIEW GRID ─── */
+.overview-section {
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.overview-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.overview-card:hover {
+  border-color: rgba(28,200,238,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+}
+.oc-num { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--text-muted); }
+.oc-icon { font-size: 1.8rem; }
+.oc-title { font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+.oc-tag { font-size: 0.68rem; color: var(--blip-primary); font-weight: 600; }
+
+/* ─── CTA ─── */
+.cta-section {
+  background: linear-gradient(135deg, #0A0A0A 0%, var(--blip-dark) 100%);
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(28,200,238,0.1) 0%, transparent 70%);
+}
+.cta-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; margin-bottom: 1.5rem; position: relative; }
+.cta-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2.5rem; position: relative; }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--blip-primary);
+  color: var(--blip-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(28,200,238,0.4); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #050505;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+footer .footer-logos { margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 2rem; align-items: center; }
+
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-badge">✦ Proposta Estratégica · Maio 2026</div>
+  <div class="logos-row">
+    <div class="logo-pill logo-tf">🏃 Track&Field</div>
+    <span class="logo-x">×</span>
+    <div class="logo-pill logo-blip">💬 Blip</div>
+  </div>
+  <h1>Ecossistema de RH<br>automatizado no WhatsApp</h1>
+  <p class="hero-sub">Iara é a inteligência que conecta todo o ecossistema de People da Track&Field — automatizando o RH como um todo, do Departamento Pessoal ao relacionamento com a liderança, direto no canal onde todos já estão.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2.000</div>
+      <div class="stat-label">Colaboradores</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~600</div>
+      <div class="stat-label">Chamados/mês</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">↓80%</div>
+      <div class="stat-label">Ruído operacional</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Disponível</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    Explorar jornadas
+  </div>
+</section>
+
+<!-- ════════════════ CONTEXTO ════════════════ -->
+<section class="context-section">
+  <div style="max-width:1200px;margin:0 auto;position:relative;">
+
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-label">Contexto atual</div>
+      <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.15;margin-bottom:1rem;">
+        O ecossistema de RH da T&F precisa de<br>
+        <span style="background:linear-gradient(135deg,#1CC8EE,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">automação inteligente e centralizada</span>
+      </h2>
+      <p style="color:var(--text-muted);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7;">
+        6 canais ativos sem gestão centralizada, picos de 100 chamados em dias de pagamento e 7 pessoas dedicando 2h diárias só para atendimento de dúvidas rotineiras — em toda a área de People.</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-tag">Fragmentação</div>
+        <div class="pain-title">6 canais sem unificação</div>
+        <div class="pain-text">Teams, Portal, Google Chat, E-mail, WhatsApp e Presencial — sem histórico centralizado ou gestão de SLA.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-tag">Alcance</div>
+        <div class="pain-title">Portal restrito</div>
+        <div class="pain-text">Nem todos os colaboradores têm acesso ao Portal, gerando desvio para canais informais sem rastreio.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-tag">Ruído</div>
+        <div class="pain-title">1.200 interações sem padrão</div>
+        <div class="pain-text">300 chamados viram 1.200 interações. Sem scripts padronizados, cada dúvida gera múltiplas trocas de mensagens.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-tag">Picos</div>
+        <div class="pain-title">100 chamados em dias de pagamento</div>
+        <div class="pain-text">Datas de holerite e fechamento de ponto sobrecarregam o time com demandas concentradas e repetitivas.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-tag">Métricas</div>
+        <div class="pain-title">SLA impossível de medir</div>
+        <div class="pain-text">Sem dados confiáveis de volume real e tempo de resolução, é impossível otimizar ou demonstrar resultados.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-tag">Operação</div>
+        <div class="pain-title">14h/dia em dúvidas rotineiras</div>
+        <div class="pain-text">7 pessoas × 2h diárias atendendo dúvidas que poderiam ser resolvidas automaticamente com IA — são <b>14h por dia</b> de esforço operacional recuperável.</div>
+      </div>
+    </div>
+
+    <div class="metric-strip">
+      <div class="metric-card">
+        <div class="metric-icon">📲</div>
+        <div class="metric-val">Canal Principal</div>
+        <div class="metric-label">WhatsApp como canal central, integrado a canais secundários como e-mail</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🤖</div>
+        <div class="metric-val">SLA mensurável</div>
+        <div class="metric-label">Dados reais de volume e tempo de resolução em tempo real</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">⚡</div>
+        <div class="metric-val">↓ Transbordo</div>
+        <div class="metric-label">Resolução automática das dúvidas mais frequentes</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🔗</div>
+        <div class="metric-val">Integrado</div>
+        <div class="metric-label">Multi-agents conectados ao sistema de ponto e RH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ OVERVIEW ════════════════ -->
+<div class="section-divider"></div>
+<section class="overview-section">
+  <div style="text-align:center;margin-bottom:0.5rem;">
+    <div class="section-label">As jornadas do ecossistema</div>
+    <h2 style="font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:800;margin-bottom:0.75rem;">Explore cada fluxo da Iara</h2>
+    <p style="color:var(--text-muted);font-size:0.95rem;max-width:520px;margin:0 auto;">Do Departamento Pessoal ao ecossistema completo de People — clique em cada jornada para ir direto ao mockup interativo.</p>
+  </div>
+  <div class="overview-grid">
+    <a href="#mockup1" class="overview-card">
+      <div class="oc-num">01</div>
+      <div class="oc-icon">🕐</div>
+      <div class="oc-title">Ajuste de Ponto</div>
+      <div class="oc-tag">Integração com sistema de ponto</div>
+    </a>
+    <a href="#mockup2" class="overview-card">
+      <div class="oc-num">02</div>
+      <div class="oc-icon">🏋️</div>
+      <div class="oc-title">Dúvida sobre Benefícios</div>
+      <div class="oc-tag">TotalPass · Dependentes</div>
+    </a>
+    <a href="#mockup3" class="overview-card">
+      <div class="oc-num">03</div>
+      <div class="oc-icon">🏖️</div>
+      <div class="oc-title">Solicitação de Férias</div>
+      <div class="oc-tag">CLT · Portal LG do Colaborador</div>
+    </a>
+    <a href="#mockup4" class="overview-card">
+      <div class="oc-num">04</div>
+      <div class="oc-icon">💰</div>
+      <div class="oc-title">Dúvida sobre Holerite</div>
+      <div class="oc-tag">Consulta de descontos com RE</div>
+    </a>
+    <a href="#mockup5" class="overview-card" style="border-color:rgba(28,200,238,0.2);">
+      <div class="oc-num">05</div>
+      <div class="oc-icon">📧</div>
+      <div class="oc-title">E-mail → WhatsApp</div>
+      <div class="oc-tag">Migração de canal · Click-to-WhatsApp</div>
+    </a>
+    <a href="#mockup6" class="overview-card" style="border-color:rgba(28,200,238,0.2);">
+      <div class="oc-num">06</div>
+      <div class="oc-icon">🏃</div>
+      <div class="oc-title">Férias com Substituição</div>
+      <div class="oc-tag">Aviso de afastamento · Troca de gestor</div>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#mockup1" class="nav-tab" data-target="mockup1">🕐 Ajuste de Ponto</a>
+    <a href="#mockup2" class="nav-tab" data-target="mockup2">🏋️ Benefícios</a>
+    <a href="#mockup3" class="nav-tab" data-target="mockup3">🏖️ Férias</a>
+    <a href="#mockup4" class="nav-tab" data-target="mockup4">💰 Holerite</a>
+    <a href="#mockup5" class="nav-tab" data-target="mockup5">📧 E-mail → WhatsApp</a>
+    <a href="#mockup6" class="nav-tab" data-target="mockup6">🏃 Férias com Substituição</a>
+  </div>
+</nav>
+
+<!-- ════════════ MOCKUP 1 — AJUSTE DE PONTO ════════════ -->
+<section id="mockup1" style="background: linear-gradient(180deg, var(--surface) 0%, var(--tf-black) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split">
+      <div class="content-col">
+        <div class="section-label">Jornada 01</div>
+        <h2 class="section-title">Ajuste de Ponto<br><span style="color:var(--blip-primary);">sem burocracia</span></h2>
+        <p class="section-desc">O colaborador esqueceu de bater o ponto? Resolve em segundos via WhatsApp. A Iara registra, notifica o gestor e acompanha a aprovação — sem e-mails, sem planilhas.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">🎯</div>
+            <div class="insight-title">Abertura de chamado automática</div>
+            <div class="insight-text">Data e horário são capturados diretamente na conversa e enviados para o sistema de ponto.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🔔</div>
+            <div class="insight-title">Notificação ao gestor</div>
+            <div class="insight-text">O gestor direto recebe notificação para aprovar. Colaborador acompanha o status no app.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">⚡</div>
+            <div class="insight-title">Resolução em 1 troca de mensagem</div>
+            <div class="insight-text">Do "esqueci bater o ponto" ao registro enviado em menos de 60 segundos.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📊</div>
+            <div class="insight-title">SLA mensurável</div>
+            <div class="insight-text">Cada solicitação é registrada com timestamp para métricas de tempo de resolução.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>Acesso</strong> — Colaborador cadastrado envia mensagem para o número de RH (bot valida identidade)</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Menu</strong> — Iara apresenta categorias: Ajuste de Ponto, Benefícios, Férias/Holerite</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Coleta</strong> — Bot pede data e horário exato do ajuste necessário</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>API</strong> — Contato inteligente envia ajuste para aprovação via integração com sistema de ponto</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">Integração API</span>
+          <span class="tag tag-white">Validação de identidade</span>
+          <span class="tag tag-green">Aprovação pelo gestor</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-cam"></div>
+              <div class="notch-speaker"></div>
+              <div class="notch-cam"></div>
+            </div>
+            <div class="wa-screen">
+              <div class="wa-header">
+                <span class="wa-back">‹</span>
+                <div class="wa-avatar">Y</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Track&Field RH</div>
+                  <div class="wa-contact-status">Iara · online</div>
+                </div>
+                <div class="wa-header-actions">📹 📞</div>
+              </div>
+              <div class="wa-body" id="body1">
+                <div class="wa-date-chip">Hoje</div>
+
+                <!-- Step 1 -->
+                <div class="msg-step" id="m1s1">
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Olá! Bem-vindo ao ecossistema de RH da Track&Field. 🏃‍♂️<br><br>Por onde você gostaria de começar?<div class="msg-time">09:00</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-3">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'dp')">🗂️ Departamento Pessoal</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'ben')">🏋️ Benefícios & Saúde</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'outros')">💬 Outros Assuntos de RH</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 (escolha DP → submenu DP) -->
+                <div class="msg-step" id="m1s2">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">🗂️ Departamento Pessoal<div class="msg-time">09:01</div></div>
+                  </div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Ótimo! Qual assunto de DP posso resolver para você hoje?<div class="msg-time">09:01</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-3">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'ponto')">🕐 Ajuste de Ponto</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'ferias')">📅 Férias</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'holerite')">💰 Holerite</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="msg-step" id="m1s3">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">🕐 Ajuste de Ponto<div class="msg-time">09:02</div></div>
+                  </div>
+                  <div class="msg msg-in">Esqueci de bater o ponto ontem na hora que voltei do almoço. Consigo arrumar por aqui?<div class="msg-time">09:02</div></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="msg-step" id="m1s4">
+                  <div class="msg msg-in">Deixa comigo, errar o "tempo da corrida" acontece! 🏅<br><br>Vamos ajustar isso num piscar de olhos para manter sua rotina no ritmo certo.<div class="msg-time">09:03</div></div>
+                  <div class="msg msg-in">Por favor, digite a <b>data do esquecimento</b> e o <b>horário exato</b> em que você voltou do intervalo.<br><br><i>Exemplo: 25/05 às 14:00</i><div class="msg-time">09:03</div></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="msg-step" id="m1s5">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Foi ontem, dia 25/05. Voltei às 14:00.<div class="msg-time">09:04</div></div>
+                  </div>
+                  <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="msg-step" id="m1s6">
+                  <div class="msg msg-in">✅ <b>Prontinho!</b> Já registrei a sua solicitação de ajuste aqui no sistema da T&F.<br><br>Seu gestor direto vai receber uma notificação para aprovar. Você pode acompanhar o status direto no app de ponto. 📱<div class="msg-time">09:04</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Como posso te ajudar mais?<div class="msg-time">09:04</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'ok1')">✅ Obrigado, resolvido!</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'mais1')">🔄 Preciso de outra ajuda</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="msg-step" id="m1s7">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">✅ Obrigado, resolvido!<div class="msg-time">09:05</div></div>
+                  </div>
+                  <div class="msg msg-in">O prazer é meu! Bom trabalho e boa energia por aí! 🌟<div class="msg-time">09:05</div></div>
+                </div>
+
+              </div>
+              <div class="wa-input-bar">
+                <input class="wa-input" placeholder="Escreva uma mensagem..." readonly>
+                <button type="button" class="wa-send" onclick="advanceSend(this)">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(1,1)">Menu RH</button>
+      <button type="button" class="step-btn" onclick="setStep(1,2)">Menu DP</button>
+      <button type="button" class="step-btn" onclick="setStep(1,3)">Solicitação</button>
+      <button type="button" class="step-btn" onclick="setStep(1,4)">Coleta de dados</button>
+      <button type="button" class="step-btn" onclick="setStep(1,5)">Digitando...</button>
+      <button type="button" class="step-btn" onclick="setStep(1,6)">Confirmação</button>
+      <button type="button" class="step-btn" onclick="setStep(1,7)">Encerramento</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(1)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════ MOCKUP 2 — BENEFÍCIOS ════════════ -->
+<section id="mockup2" style="background: linear-gradient(180deg, var(--tf-black) 0%, var(--surface) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split reverse">
+      <div class="content-col">
+        <div class="section-label">Jornada 02</div>
+        <h2 class="section-title">Benefícios explicados<br><span style="color:var(--blip-primary);">em tempo real</span></h2>
+        <p class="section-desc">Dependente no TotalPass, plano de saúde, vale refeição — a Iara responde dúvidas sobre benefícios com precisão, passo a passo, e orienta o colaborador pelo caminho certo.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">❤️</div>
+            <div class="insight-title">Dependentes no TotalPass</div>
+            <div class="insight-text">Até 3 dependentes diretos (cônjuge ou filhos). Processo feito direto no app do TotalPass.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📋</div>
+            <div class="insight-title">Passo a passo contextualizado</div>
+            <div class="insight-text">Colaborador escolhe se quer instruções em lista ou link direto — a Iara adapta o formato.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">💳</div>
+            <div class="insight-title">Informações claras sobre cobrança</div>
+            <div class="insight-text">Iara explica que o plano do dependente é cobrado no cartão de crédito, não no holerite.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🔄</div>
+            <div class="insight-title">Transbordo para humano</div>
+            <div class="insight-text">Casos complexos são transferidos para o time de RH com contexto completo da conversa.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>Menu interativo</strong> — Iara apresenta: Ver Meus Benefícios, Adicionar Dependente, Problemas com App</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Triagem</strong> — Bot identifica a intenção e direciona para o fluxo correto</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Resolução</strong> — Consulta base de conhecimento para tirar dúvidas e orientar o processo</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>Transbordo</strong> — Casos de exceção transferidos para humano com histórico completo</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">Base de conhecimento</span>
+          <span class="tag tag-white">TotalPass integrado</span>
+          <span class="tag tag-green">Resposta personalizada</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-cam"></div>
+              <div class="notch-speaker"></div>
+              <div class="notch-cam"></div>
+            </div>
+            <div class="wa-screen">
+              <div class="wa-header">
+                <span class="wa-back">‹</span>
+                <div class="wa-avatar">Y</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Track&Field RH</div>
+                  <div class="wa-contact-status">Iara · online</div>
+                </div>
+                <div class="wa-header-actions">📹 📞</div>
+              </div>
+              <div class="wa-body" id="body2">
+                <div class="wa-date-chip">Hoje</div>
+
+                <!-- Step 1 -->
+                <div class="msg-step" id="m2s1">
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Oi! Iara por aqui. Pronto para dar aquele gás na sua saúde e bem-estar hoje? 🏋️‍♀️<br><br>Como posso te apoiar?<div class="msg-time">10:15</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-3">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'verben')">📋 Ver Meus Benefícios</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'dep')">➕ Adicionar Dependente</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'app')">📱 Problemas com App</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="msg-step" id="m2s2">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">➕ Adicionar Dependente<div class="msg-time">10:16</div></div>
+                  </div>
+
+                </div>
+
+                <!-- Step 3 -->
+                <div class="msg-step" id="m2s3">
+                  <div class="msg msg-in">Que máximo! Levar o estilo de vida ativo para quem a gente ama é a melhor escolha. ❤️<br><br>Você pode adicionar até <b>3 dependentes diretos</b> (cônjuge ou filhos). O processo é super simples e feito direto no app do TotalPass.<div class="msg-time">10:17</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Como prefere receber as instruções?<div class="msg-time">10:17</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'passo')">📋 Ver Passo a Passo</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'link')">🔗 Quero o Link Direto</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="msg-step" id="m2s4">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">📋 Ver Passo a Passo<div class="msg-time">10:18</div></div>
+                  </div>
+                  <div class="msg msg-in">
+                    Aqui está:<br><br>
+                    1️⃣ Abra o app do <b>TotalPass</b><br>
+                    2️⃣ Vá em <b>Perfil → Conta</b><br>
+                    3️⃣ Clique em <b>Dependentes</b><br>
+                    4️⃣ Selecione <b>"Adicionar dependente"</b> e preencha os dados dela
+                    <div class="msg-time">10:18</div>
+                  </div>
+                  <div class="msg msg-in">💡 O plano dela será cobrado diretamente no <b>cartão de crédito</b> que você cadastrar lá — não desconta do seu holerite.<div class="msg-time">10:18</div></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="msg-step" id="m2s5">
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Conseguiu fazer? 😊<div class="msg-time">10:19</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'sim2')">✅ Consegui fazer!</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'duvida2')">❓ Fiquei com dúvida</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="msg-step" id="m2s6">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">✅ Consegui fazer!<div class="msg-time">10:20</div></div>
+                  </div>
+                  <div class="msg msg-in">Boa! Agora é só aproveitar os treinos em dupla. Se precisar de mais alguma coisa, estou aqui. Vamos com tudo! 🏃‍♂️💨<div class="msg-time">10:20</div></div>
+                </div>
+
+              </div>
+              <div class="wa-input-bar">
+                <input class="wa-input" placeholder="Escreva uma mensagem..." readonly>
+                <button type="button" class="wa-send" onclick="advanceSend(this)">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(2,1)">Menu</button>
+      <button type="button" class="step-btn" onclick="setStep(2,2)">Pergunta</button>
+      <button type="button" class="step-btn" onclick="setStep(2,3)">Explicação</button>
+      <button type="button" class="step-btn" onclick="setStep(2,4)">Passo a passo</button>
+      <button type="button" class="step-btn" onclick="setStep(2,5)">Confirmação</button>
+      <button type="button" class="step-btn" onclick="setStep(2,6)">Encerramento</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(2)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════ MOCKUP 3 — FÉRIAS ════════════ -->
+<section id="mockup3" style="background: linear-gradient(180deg, var(--surface) 0%, var(--tf-black) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split">
+      <div class="content-col">
+        <div class="section-label">Jornada 03</div>
+        <h2 class="section-title">Férias planejadas<br><span style="color:var(--blip-primary);">sem papelada</span></h2>
+        <p class="section-desc">Regras de parcelamento, prazos da CLT, saldo disponível — a Iara orienta o colaborador sobre tudo antes de abrir a solicitação direto no Portal do Colaborador.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">📅</div>
+            <div class="insight-title">Regras CLT aplicadas</div>
+            <div class="insight-text">Parcelamento em até 3 vezes: um período ≥14 dias, demais ≥5 dias cada. Iara valida antes de abrir.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🔗</div>
+            <div class="insight-title">Link direto ao Portal</div>
+            <div class="insight-text">Botão de link externo leva o colaborador direto para a seção de férias no Portal do Colaborador T&F.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">⏰</div>
+            <div class="insight-title">Antecedência de 60 dias</div>
+            <div class="insight-text">Iara lembra automaticamente da regra de prazo mínimo para garantir conformidade.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">👤</div>
+            <div class="insight-title">Escalonamento humano</div>
+            <div class="insight-text">Casos complexos ou contestações podem ser escalados para o RH com contexto completo.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>Acesso</strong> — Colaborador chama o contato inteligente no WhatsApp</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Menu</strong> — Consultar Saldo, Regras de Parcelamento ou Solicitar Férias</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Orientação</strong> — Bot tira dúvidas com base no banco de conhecimento da T&F e CLT</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>Integração</strong> — Redireciona para Portal ou solicita férias integrado ao sistema de gestão de RH</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">CLT + convenção T&F</span>
+          <span class="tag tag-white">Portal do Colaborador</span>
+          <span class="tag tag-green">Validação automática</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-cam"></div>
+              <div class="notch-speaker"></div>
+              <div class="notch-cam"></div>
+            </div>
+            <div class="wa-screen">
+              <div class="wa-header">
+                <span class="wa-back">‹</span>
+                <div class="wa-avatar">Y</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Track&Field RH</div>
+                  <div class="wa-contact-status">Iara · online</div>
+                </div>
+                <div class="wa-header-actions">📹 📞</div>
+              </div>
+              <div class="wa-body" id="body3">
+                <div class="wa-date-chip">Hoje</div>
+
+                <!-- Step 1 -->
+                <div class="msg-step" id="m3s1">
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Olá! Toda jornada de sucesso precisa de uma pausa para recarregar as energias! 🏖️<br><br>Como posso te ajudar a planejar seu descanso?<div class="msg-time">14:00</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-3">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'saldo')">📊 Consultar Saldo de Férias</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'regras')">📋 Regras de Parcelamento</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'solicitar')">✈️ Solicitar Férias</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="msg-step" id="m3s2">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">📋 Regras de Parcelamento<div class="msg-time">14:01</div></div>
+                  </div>
+
+                </div>
+
+                <!-- Step 3 -->
+                <div class="msg-step" id="m3s3">
+                  <div class="msg msg-in">Com certeza! Equilíbrio é tudo. 🧘<br><br>Pela convenção da T&F e a <b>CLT</b>, você pode dividir as férias em <b>até 3 vezes</b>:<br><br>• Um período não pode ser menor que <b>14 dias</b><br>• Os outros não podem ser menores que <b>5 dias</b> cada<div class="msg-time">14:02</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Você já tem as datas em mente? 🗓️<div class="msg-time">14:02</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'sim3')">✅ Sim, quero solicitar</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'nao3')">💡 Não, só queria saber</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="msg-step" id="m3s4">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">✅ Sim, quero solicitar<div class="msg-time">14:03</div></div>
+                  </div>
+                  <div class="msg msg-in">Queria tirar 15 dias em Agosto e 15 dias em Dezembro. Pode ser?<div class="msg-time">14:03</div></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="msg-step" id="m3s5">
+                  <div class="msg msg-in">✅ Esse formato está <b>perfeito</b> e super dentro das regras!<br><br>Para dar a largada, clique abaixo para ir direto ao <b>Portal do Colaborador T&F</b>.<br><br>⏰ Lembre: precisamos fazer o pedido com pelo menos <b>60 dias de antecedência</b>, combinado?<div class="msg-time">14:04</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns" style="background:#f0f9f0; font-size:11px; color:#20a050; font-weight:600;">
+                      🔗 Ir para Portal do Colaborador<div class="msg-time">14:04</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'feito3')">🎉 Feito! Obrigado</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'humano3')">👤 Falar com Humano</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="msg-step" id="m3s6">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">🎉 Feito! Obrigado<div class="msg-time">14:05</div></div>
+                  </div>
+                  <div class="msg msg-in">Excelente! Alinha com a liderança e faça a mágica acontecer no portal. Tenha um ótimo descanso quando a hora chegar! ☀️<div class="msg-time">14:05</div></div>
+                </div>
+
+              </div>
+              <div class="wa-input-bar">
+                <input class="wa-input" placeholder="Escreva uma mensagem..." readonly>
+                <button type="button" class="wa-send" onclick="advanceSend(this)">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(3,1)">Menu</button>
+      <button type="button" class="step-btn" onclick="setStep(3,2)">Pergunta</button>
+      <button type="button" class="step-btn" onclick="setStep(3,3)">Regras CLT</button>
+      <button type="button" class="step-btn" onclick="setStep(3,4)">Escolha datas</button>
+      <button type="button" class="step-btn" onclick="setStep(3,5)">Portal</button>
+      <button type="button" class="step-btn" onclick="setStep(3,6)">Encerramento</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(3)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ════════════ MOCKUP 4 — HOLERITE ════════════ -->
+<section id="mockup4" style="background: linear-gradient(180deg, var(--tf-black) 0%, var(--surface) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split reverse">
+      <div class="content-col">
+        <div class="section-label">Jornada 04</div>
+        <h2 class="section-title">Holerite transparente<br><span style="color:var(--blip-primary);">sem mistério</span></h2>
+        <p class="section-desc">Desconto de VT diferente do mês passado? A Iara acessa o histórico do colaborador via RE, compara os períodos e explica exatamente o que aconteceu — tudo dentro do chat.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">🔍</div>
+            <div class="insight-title">Consulta personalizada via RE</div>
+            <div class="insight-text">Colaborador informa seu RE de forma segura e a Iara acessa o espelho do holerite em tempo real.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📊</div>
+            <div class="insight-title">Comparativo entre períodos</div>
+            <div class="insight-text">Analisa automaticamente ausências, recessos e dias trabalhados para explicar variações no desconto de VT.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🕵️</div>
+            <div class="insight-title">Resolução precisa e rápida</div>
+            <div class="insight-text">Do "Fui cobrado diferente" à explicação completa em menos de 2 minutos, sem abrir chamado.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📄</div>
+            <div class="insight-title">Informe de rendimentos proativo</div>
+            <div class="insight-text">Iara verifica se o colaborador quer receber o informe de rendimentos direto no WhatsApp.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>Menu</strong> — Ver Holerite do Mês, Dúvida sobre Desconto ou Comprovante de Rendimentos</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Captura do RE</strong> — Colaborador informa o número de RE de forma segura</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Busca no sistema</strong> — Iara acessa o espelho e compara com período anterior</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>Resolução</strong> — Explica a variação e confirma que o cálculo está correto</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">Acesso via RE seguro</span>
+          <span class="tag tag-white">Histórico comparativo</span>
+          <span class="tag tag-green">Zero abertura de chamado</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-cam"></div>
+              <div class="notch-speaker"></div>
+              <div class="notch-cam"></div>
+            </div>
+            <div class="wa-screen">
+              <div class="wa-header">
+                <span class="wa-back">‹</span>
+                <div class="wa-avatar">Y</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Track&Field RH</div>
+                  <div class="wa-contact-status">Iara · online</div>
+                </div>
+                <div class="wa-header-actions">📹 📞</div>
+              </div>
+              <div class="wa-body" id="body4">
+                <div class="wa-date-chip">Hoje</div>
+
+                <!-- Step 1 -->
+                <div class="msg-step" id="m4s1">
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Olá! Tudo bem? Iara por aqui. 👋<br><br>Como posso trazer mais clareza para o seu dia?<div class="msg-time">16:30</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-3">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'holerite')">📄 Ver Holerite do Mês</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'desconto')">❓ Dúvida sobre Desconto</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'comprov')">📊 Comprovante de Rendimentos</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="msg-step" id="m4s2">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Estava olhando meu holerite deste mês e tem um desconto de Vale Transporte maior do que o do mês passado. Você sabe o porquê?<div class="msg-time">16:31</div></div>
+                  </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="msg-step" id="m4s3">
+                  <div class="msg msg-in">Deixa eu te ajudar a entender isso para ficar tudo transparente! 🔍<br><br>O desconto do VT é de até <b>6% do salário base</b>, mas é limitado ao valor que você de fato recebe de crédito.<br><br>No mês passado você teve alguma falta, recesso ou dias de férias? Isso diminui os dias trabalhados e o desconto vem menor.<div class="msg-time">16:32</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Para checar seu histórico exato, me informe seu RE: 🔐<div class="msg-time">16:32</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-1">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'re')">✏️ Digitar meu RE</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="msg-step" id="m4s4">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">45892. Realmente, mês passado tirei 5 dias de recesso.<div class="msg-time">16:33</div></div>
+                  </div>
+                  <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="msg-step" id="m4s5">
+                  <div class="msg msg-in">🕵️‍♀️ <b>Mistério resolvido!</b> Acessei seu espelho aqui.<br><br>Como você trabalhou <b>5 dias a menos</b> no mês passado por conta do recesso, seu crédito de transporte foi menor — e o desconto também reduziu.<br><br>Este mês, com o ciclo completo, o desconto voltou ao valor normal de <b>6%</b>. Está tudo certinho e recalculado! ✅<div class="msg-time">16:34</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">
+                      Ficou claro? 😊<div class="msg-time">16:34</div>
+                    </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'ok4')">✅ Entendido, obrigado!</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'duvida4')">❓ Ainda tenho dúvidas</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="msg-step" id="m4s6">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">✅ Entendido, obrigado!<div class="msg-time">16:35</div></div>
+                  </div>
+                  <div class="msg msg-in">Perfeito! É super importante entender para onde vai cada centavo do nosso esforço. Tenha um excelente dia de trabalho! 👊<div class="msg-time">16:35</div></div>
+                </div>
+
+              </div>
+              <div class="wa-input-bar">
+                <input class="wa-input" placeholder="Escreva uma mensagem..." readonly>
+                <button type="button" class="wa-send" onclick="advanceSend(this)">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(4,1)">Menu</button>
+      <button type="button" class="step-btn" onclick="setStep(4,2)">Pergunta</button>
+      <button type="button" class="step-btn" onclick="setStep(4,3)">Explicação + RE</button>
+      <button type="button" class="step-btn" onclick="setStep(4,4)">Consultando...</button>
+      <button type="button" class="step-btn" onclick="setStep(4,5)">Resolução</button>
+      <button type="button" class="step-btn" onclick="setStep(4,6)">Encerramento</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(4)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ MOCKUP 5 — E-MAIL → WHATSAPP ════════════ -->
+<div class="section-divider"></div>
+<section id="mockup5" style="background: linear-gradient(180deg, var(--surface) 0%, var(--tf-black) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split">
+      <div class="content-col">
+        <div class="section-label">Jornada 05</div>
+        <h2 class="section-title">Do e-mail para<br><span style="color:var(--blip-primary);">o canal principal</span></h2>
+        <p class="section-desc">A Track&Field ainda recebe ~500 e-mails por mês no rh@trackfield.com. Em vez de ignorar esse canal, a Iara transforma cada e-mail em uma porta de entrada para o WhatsApp — com ticket automático, identificação e link click-to-WhatsApp.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">🎫</div>
+            <div class="insight-title">Ticket automático gerado</div>
+            <div class="insight-text">Cada e-mail recebido gera um ticket de identificação rastreável, mensurável no dashboard.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📲</div>
+            <div class="insight-title">Click-to-WhatsApp no e-mail</div>
+            <div class="insight-text">A resposta automática convida o colaborador a continuar pelo canal principal com um link direto.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📊</div>
+            <div class="insight-title">Mensuração por origem</div>
+            <div class="insight-text">Atendimentos vindos via e-mail são rastreados separadamente no dashboard — visibilidade de migração de canal.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📉</div>
+            <div class="insight-title">Redução gradual do e-mail</div>
+            <div class="insight-text">Com o tempo, o volume de e-mails cai à medida que os colaboradores adotam o WhatsApp como canal natural.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>E-mail recebido</strong> — Colaborador envia e-mail para rh@trackfield.com</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Ticket gerado</strong> — Resposta automática confirma recebimento com número de protocolo</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Convite ao canal</strong> — E-mail inclui link click-to-WhatsApp para o canal oficial de RH</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>Iara no WhatsApp</strong> — Ao clicar, colaborador é recebido por Iara com menu completo do ecossistema de RH</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">Ticket automático</span>
+          <span class="tag tag-white">Click-to-WhatsApp</span>
+          <span class="tag tag-green">Mensuração de migração</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;align-items:center;">
+
+          <!-- Email mockup -->
+          <div style="background:#f4f4f5;border-radius:16px;overflow:hidden;width:320px;font-family:-apple-system,sans-serif;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+            <div style="background:#1f2937;padding:10px 16px;display:flex;align-items:center;gap:8px;">
+              <div style="display:flex;gap:5px;"><div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div><div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div><div style="width:10px;height:10px;border-radius:50%;background:#10b981;"></div></div>
+              <span style="color:#9ca3af;font-size:11px;flex:1;text-align:center;">rh@trackfield.com</span>
+            </div>
+            <div id="m5s1" class="msg-step" style="padding:0;">
+              <!-- Email enviado -->
+              <div style="background:#fff;border-bottom:1px solid #e5e7eb;padding:14px 16px;">
+                <div style="color:#6b7280;font-size:10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">📤 E-mail Enviado</div>
+                <div style="font-weight:600;color:#111;margin-bottom:4px;">Para: rh@trackfield.com</div>
+                <div style="font-weight:600;color:#111;margin-bottom:8px;">Assunto: Dúvida sobre meu vale-refeição</div>
+                <div style="color:#374151;line-height:1.5;">Olá equipe de RH,<br><br>Meu vale-refeição não caiu esse mês. Poderiam verificar?<br><br>Obrigado,<br>Ana Paula</div>
+              </div>
+            </div>
+            <div id="m5s2" class="msg-step" style="padding:0;">
+              <!-- Resposta automática -->
+              <div style="background:#f0fdf4;border-left:3px solid #10b981;padding:14px 16px;">
+                <div style="color:#6b7280;font-size:10px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">📩 Resposta Automática</div>
+                <div style="font-weight:600;color:#111;margin-bottom:4px;">De: rh@trackfield.com</div>
+                <div style="color:#374151;line-height:1.6;margin-bottom:10px;">Olá Ana Paula! 👋<br><br>Recebemos sua mensagem. <b>Protocolo: #TF-2847</b><br><br>Para uma resposta mais rápida e completa, acesse nosso canal oficial de RH no WhatsApp:</div>
+                <a style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:12px;">💬 Falar com a Iara no WhatsApp →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow -->
+          <div id="m5s3" class="msg-step" style="color:var(--blip-primary);font-size:1.5rem;text-align:center;">↓ clicou no link</div>
+
+          <!-- WhatsApp welcome -->
+          <div id="m5s4" class="msg-step" style="width:320px;">
+            <div style="background:#128C7E;border-radius:12px 12px 0 0;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:#1CC8EE;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;">I</div>
+              <div>
+                <div style="color:white;font-weight:600;font-size:0.85rem;">Track&Field RH</div>
+                <div style="color:rgba(255,255,255,0.7);font-size:0.7rem;">Iara · online</div>
+              </div>
+            </div>
+            <div style="background:#ECE5DD;border-radius:0 0 12px 12px;padding:12px;font-family:-apple-system,sans-serif;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:8px 10px;font-size:11.5px;max-width:88%;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,0.1);color:#111;">
+                Olá, Ana Paula! 👋<br><br>Já recebemos a sua solicitação referente ao <b>problema com o vale-refeição</b> (protocolo <b>#TF-2847</b>).<br><br>Nosso time já está verificando e assim que houver uma atualização, vamos te informar por aqui. 🔍<br><br>Enquanto isso, posso te ajudar com mais alguma coisa?
+                <div style="font-size:9px;color:rgba(0,0,0,0.4);text-align:right;margin-top:4px;">agora</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(5,1)">E-mail enviado</button>
+      <button type="button" class="step-btn" onclick="setStep(5,2)">Resposta automática</button>
+      <button type="button" class="step-btn" onclick="setStep(5,3)">Link clicado</button>
+      <button type="button" class="step-btn" onclick="setStep(5,4)">Boas-vindas WhatsApp</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(5)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ MOCKUP 6 — FÉRIAS COM SUBSTITUIÇÃO DE GERENTE ════════════ -->
+<div class="section-divider"></div>
+<section id="mockup6" style="background: linear-gradient(180deg, var(--tf-black) 0%, var(--surface) 100%);">
+  <div class="mockup-section">
+    <div class="layout-split reverse">
+      <div class="content-col">
+        <div class="section-label">Jornada 06</div>
+        <h2 class="section-title">Férias do gestor<br><span style="color:var(--blip-primary);">com substituição automática</span></h2>
+        <p class="section-desc">O gerente vai viajar? A Iara define o responsável temporário, redireciona os comunicados da loja e confirma tudo com uma mensagem de resumo — sem burocracia, direto no WhatsApp.</p>
+
+        <div class="insight-cards">
+          <div class="insight-card">
+            <div class="insight-icon">🔄</div>
+            <div class="insight-title">Substituição configurada no bot</div>
+            <div class="insight-text">Nome e WhatsApp do substituto coletados e registrados diretamente na conversa, sem formulários.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📅</div>
+            <div class="insight-title">Período flexível</div>
+            <div class="insight-text">Início imediato ou agendado, com data de retorno definida pelo próprio gestor.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📣</div>
+            <div class="insight-title">Aviso automático ao substituto</div>
+            <div class="insight-text">O substituto recebe uma mensagem de boas-vindas e passa a receber os comunicados da loja.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">✅</div>
+            <div class="insight-title">Confirmação com resumo</div>
+            <div class="insight-text">Resumo completo exibido antes de confirmar: loja, substituto, período e regras de comunicado.</div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-title">Fluxo da jornada</div>
+          <div class="flow-step-list">
+            <div class="flow-step-item"><div class="fsi-num">1</div><div class="fsi-text"><strong>Início</strong> — Gestor informa que vai viajar e precisa passar a gestão temporariamente</div></div>
+            <div class="flow-step-item"><div class="fsi-num">2</div><div class="fsi-text"><strong>Período</strong> — Define início (imediato ou data) e data de retorno</div></div>
+            <div class="flow-step-item"><div class="fsi-num">3</div><div class="fsi-text"><strong>Substituto</strong> — Informa nome completo e WhatsApp do responsável temporário</div></div>
+            <div class="flow-step-item"><div class="fsi-num">4</div><div class="fsi-text"><strong>Comunicados</strong> — Define se continuará recebendo em cópia ou só o substituto</div></div>
+            <div class="flow-step-item"><div class="fsi-num">5</div><div class="fsi-text"><strong>Confirmação</strong> — Resumo completo apresentado para validação antes de ativar</div></div>
+          </div>
+        </div>
+
+        <div class="tag-list">
+          <span class="tag tag-blue">Gestão de afastamento</span>
+          <span class="tag tag-white">Aviso ao substituto</span>
+          <span class="tag tag-green">Redirecionamento de comunicados</span>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-cam"></div>
+              <div class="notch-speaker"></div>
+              <div class="notch-cam"></div>
+            </div>
+            <div class="wa-screen">
+              <div class="wa-header">
+                <span class="wa-back">‹</span>
+                <div class="wa-avatar">I</div>
+                <div class="wa-contact-info">
+                  <div class="wa-contact-name">Track&Field RH</div>
+                  <div class="wa-contact-status">Iara · online</div>
+                </div>
+                <div class="wa-header-actions">📹 📞</div>
+              </div>
+              <div class="wa-body" id="body6">
+                <div class="wa-date-chip">Hoje</div>
+
+                <!-- Step 1 -->
+                <div class="msg-step" id="m6s1">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Vou viajar e preciso passar minha gestão da loja temporariamente<div class="msg-time">09:12</div></div>
+                  </div>
+                  <div class="msg msg-in">Tranquilo, Rafael! Vou te ajudar a definir um responsável temporário para a sua loja. 🏃‍♂️<br><br>Quando começa o período?<div class="msg-time">09:12</div></div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns" style="font-size:10px;color:transparent;padding:2px;"> </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'imediato')">Imediatamente</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'data')">Escolher data</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="msg-step" id="m6s2">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Imediatamente<div class="msg-time">09:13</div></div>
+                  </div>
+                  <div class="msg msg-in">Até quando esse responsável vai te substituir?<div class="msg-time">09:13</div></div>
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Até 15/06<div class="msg-time">09:13</div></div>
+                  </div>
+                  <div class="msg msg-in">Me passa o nome completo e o WhatsApp dessa pessoa, por favor.<div class="msg-time">09:13</div></div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="msg-step" id="m6s3">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">João Silva — +55 11 98765-4321<div class="msg-time">09:14</div></div>
+                  </div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns">Durante esse período, você quer continuar recebendo os comunicados em paralelo?<div class="msg-time">09:14</div></div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'copia')">Sim, em cópia</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'sojoao')">Não, só o João</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="msg-step" id="m6s4">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Não, só o João<div class="msg-time">09:14</div></div>
+                  </div>
+                  <div class="msg msg-in">
+                    Confirma pra mim:<br><br>
+                    • <b>Loja:</b> Pátio Higienópolis<br>
+                    • <b>Substituto:</b> João Silva (+55 11 98765-4321)<br>
+                    • <b>Período:</b> agora até 15/06<br>
+                    • <b>Você:</b> não receberá comunicados nesse período
+                    <div class="msg-time">09:14</div>
+                  </div>
+                  <div class="wa-msg-block wa-msg-with-btns">
+                    <div class="msg msg-in msg-nobr-btns" style="font-size:10px;color:transparent;padding:2px;"> </div>
+                    <div class="wa-btns-outside wa-btns-grid-2">
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'confirmar')">Confirmar</button>
+                      <button type="button" class="wa-btn-real" onclick="btnClick(this,'cancelar')">Cancelar</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="msg-step" id="m6s5">
+                  <div class="wa-msg-block wa-msg-block-out">
+                    <div class="msg msg-out">Confirmar<div class="msg-time">09:15</div></div>
+                  </div>
+                  <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="msg-step" id="m6s6">
+                  <div class="msg msg-in">Pronto, Rafael! ✅<br><br>João já foi avisado e a partir de agora vai receber os comunicados da loja Pátio Higienópolis.<br><br>Boa viagem! 🧳<div class="msg-time">09:15</div></div>
+                </div>
+
+              </div>
+              <div class="wa-input-bar">
+                <input class="wa-input" placeholder="Escreva uma mensagem..." readonly>
+                <button type="button" class="wa-send" onclick="advanceSend(this)">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls-below">
+    <div class="step-controls">
+      <button type="button" class="step-btn active" onclick="setStep(6,1)">Início</button>
+      <button type="button" class="step-btn" onclick="setStep(6,2)">Período</button>
+      <button type="button" class="step-btn" onclick="setStep(6,3)">Substituto</button>
+      <button type="button" class="step-btn" onclick="setStep(6,4)">Confirmação</button>
+      <button type="button" class="step-btn" onclick="setStep(6,5)">Processando...</button>
+      <button type="button" class="step-btn" onclick="setStep(6,6)">Concluído</button>
+      <button type="button" class="reset-btn" onclick="resetMockup(6)">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CTA ════════════════ -->
+<section class="cta-section">
+  <h2 class="cta-title">Pronto para transformar<br>o ecossistema de RH da Track&Field?</h2>
+  <p class="cta-desc">6 jornadas inteligentes. Canal Principal. Colaboradores e gestores atendidos em segundos, 24 horas por dia.</p>
+  <a href="#mockup1" class="cta-btn">✦ Explorar as jornadas novamente</a>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-logos">
+    <span style="font-size:1.2rem;font-weight:800;color:#fff">🏃 Track&Field</span>
+    <span style="color:rgba(255,255,255,0.2);font-size:1.2rem">×</span>
+    <span style="font-size:1.2rem;font-weight:800;color:var(--blip-primary)">💬 Blip</span>
+  </div>
+  <p style="margin-bottom:0.5rem">Proposta Estratégica — Iara, Ecossistema de RH no WhatsApp · Maio 2026</p>
+  <p style="opacity:0.5;font-size:0.72rem">Este documento é confidencial e de uso exclusivo interno.</p>
+</footer>
+
+<script>
+const state = { 1:1, 2:1, 3:1, 4:1, 5:1, 6:1 };
+const maxSteps = { 1:7, 2:6, 3:6, 4:6, 5:4, 6:7 };
+
+function setStep(mockup, step) {
+  state[mockup] = step;
+  renderMockup(mockup);
+  updateStepBtns(mockup, step);
+  scrollChatToBottom(mockup);
+}
+
+function renderMockup(mockup) {
+  const max = maxSteps[mockup];
+  for (let i = 1; i <= max; i++) {
+    const el = document.getElementById(`m${mockup}s${i}`);
+    if (!el) continue;
+    el.classList.toggle('visible', i <= state[mockup]);
+  }
+}
+
+function updateStepBtns(mockup, step) {
+  const section = document.getElementById(`mockup${mockup}`);
+  if (!section) return;
+  section.querySelectorAll('.step-btn').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx + 1 === step);
+  });
+}
+
+function resetMockup(mockup) {
+  state[mockup] = 1;
+  renderMockup(mockup);
+  updateStepBtns(mockup, 1);
+  const section = document.getElementById(`mockup${mockup}`);
+  if (section) {
+    section.querySelectorAll('.wa-btn-real.selected').forEach(b => b.classList.remove('selected'));
+    section.querySelectorAll('.wa-btn-real.disabled').forEach(b => b.classList.remove('disabled'));
+    section.querySelectorAll('.wa-btn.selected').forEach(b => b.classList.remove('selected'));
+    section.querySelectorAll('.wa-btn.disabled').forEach(b => b.classList.remove('disabled'));
+    section.querySelectorAll('.wa-chip.selected').forEach(c => c.classList.remove('selected'));
+    section.querySelectorAll('.wa-chip.disabled').forEach(c => c.classList.remove('disabled'));
+  }
+  const body = document.getElementById(`body${mockup}`);
+  if (body) body.scrollTop = 0;
+}
+
+function advanceSend(btn) {
+  btn.blur();
+  const waBody = btn.closest('.wa-screen').querySelector('[id^="body"]');
+  if (!waBody) return;
+  const mockupNum = parseInt(waBody.id.replace('body', ''));
+  const curStep = state[mockupNum];
+  if (curStep < maxSteps[mockupNum]) setStep(mockupNum, curStep + 1);
+}
+
+function scrollChatToBottom(mockup) {
+  setTimeout(() => {
+    const body = document.getElementById(`body${mockup}`);
+    if (body) body.scrollTop = body.scrollHeight;
+  }, 120);
+}
+
+function btnClick(btn, id) {
+  btn.blur();
+  const isReal = btn.classList.contains('wa-btn-real');
+  const row = isReal ? btn.closest('.wa-btns-outside') : btn.closest('.wa-btn-row');
+  const btnSel = isReal ? '.wa-btn-real' : '.wa-btn';
+  if (row) {
+    row.querySelectorAll(btnSel).forEach(b => b.classList.add('disabled'));
+    btn.classList.add('selected');
+    btn.classList.remove('disabled');
+  }
+  const body = btn.closest('[id^="body"]');
+  if (body) {
+    const mockupNum = parseInt(body.id.replace('body',''));
+    const curStep = state[mockupNum];
+    if (curStep < maxSteps[mockupNum]) {
+      setTimeout(() => setStep(mockupNum, curStep + 1), 600);
+    }
+  }
+}
+
+function chipClick(chip) {
+  chip.blur();
+  const container = chip.closest('.wa-chips');
+  if (container) {
+    container.querySelectorAll('.wa-chip').forEach(c => c.classList.add('disabled'));
+    chip.classList.add('selected');
+    chip.classList.remove('disabled');
+  }
+}
+
+// Nav scrollspy
+const sections = document.querySelectorAll('[id^="mockup"]');
+const navTabs = document.querySelectorAll('.nav-tab');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('href') === `#${id}`);
+      });
+    }
+  });
+}, { threshold: 0.25, rootMargin: '-60px 0px 0px 0px' });
+sections.forEach(s => observer.observe(s));
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (let i = 1; i <= 6; i++) renderMockup(i);
+});
+</script>
+</body>
+</html>
